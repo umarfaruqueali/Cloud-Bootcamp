@@ -1,0 +1,44 @@
+# DAY 72 — NAT GATEWAY
+
+## 1. Concept
+NAT = Network Address Translation.
+
+A NAT Gateway allows instances in a private subnet to initiate outbound internet connections
+without being directly reachable through unsolicited inbound internet connections.
+
+## 2. Components
+- NAT Gateway: Performs network address translation.
+- Public subnet: NAT Gateway is deployed here.
+- Elastic IP: Public IPv4 address assigned to a public NAT Gateway.
+- Internet Gateway (IGW): Provides the NAT Gateway with internet connectivity.
+- Route tables: Direct traffic through the correct targets.
+
+## 3. Routing
+
+**Public route table**
+- 10.0.0.0/16 → local
+- 0.0.0.0/0 → IGW
+
+**Private route table**
+- 10.0.0.0/16 → local
+- 0.0.0.0/0 → NAT Gateway
+
+## 4. Traffic Flow
+
+Private EC2 → NAT Gateway → IGW → Internet
+
+Response traffic returns through the NAT Gateway.
+
+## 5. Important Examples
+- Private EC2 downloading software updates.
+- Private application server accessing external APIs.
+- NAT Gateway deleted: its route can become Blackhole.
+- Missing public default route to IGW: NAT Gateway cannot reach the internet.
+
+## ⭐ MEMORY BOX ⭐
+- NAT Gateway belongs in a public subnet.
+- Public NAT Gateway uses an Elastic IP.
+- Private subnet routes internet traffic to NAT Gateway.
+- Public subnet routes internet traffic to IGW.
+- NAT Gateway does not permit unsolicited inbound connections.
+- NAT Gateway incurs charges.

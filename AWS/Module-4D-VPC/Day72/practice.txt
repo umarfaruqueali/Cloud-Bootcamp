@@ -1,0 +1,34 @@
+# DAY 72 — PRACTICE
+
+## Existing VPC
+- VPC: cloud-bootcamp-vpc
+- CIDR: 10.0.0.0/16
+- Region: ap-south-2
+
+## Existing Subnets
+- Public: 10.0.1.0/24
+- Private: 10.0.2.0/24
+
+## Public Route Table
+- ID: rtb-0ade4e89739b7a1f0
+- 0.0.0.0/0 → igw-00c3ed1fc464d2a71 (Active)
+- 10.0.0.0/16 → local (Active)
+
+## Private Route Table
+- ID: rtb-0e6cec8cc0c739f42
+- 10.0.0.0/16 → local (Active)
+- NAT Gateway route: Not configured
+
+## Lab Observations
+1. Inspected public and private route tables.
+2. Confirmed public default route points to IGW.
+3. Confirmed private route table has no NAT route.
+4. Learned the required route: 0.0.0.0/0 → NAT Gateway ID.
+5. Reviewed NAT Gateway outbound traffic architecture.
+
+## Conclusion
+A NAT Gateway enables private subnet resources to initiate outbound internet connections.
+
+No NAT Gateway was created.
+No route tables were modified.
+No paid resources were created.
