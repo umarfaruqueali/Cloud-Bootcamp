@@ -1,0 +1,103 @@
+# DAY 73 — PUBLIC VS PRIVATE SUBNET DESIGN
+
+## 1. 2-Tier and 3-Tier Architecture
+
+A 2-tier architecture has two main layers:
+1. Web/Application tier — receives requests and processes application logic.
+2. Database tier — stores application data.
+
+A 3-tier architecture separates responsibilities into:
+1. Presentation / Load Balancer tier — receives customer requests and distributes traffic.
+2. Application tier — processes business logic.
+3. Database tier — stores customer and application data.
+
+## 2. Public vs Private Subnets
+
+Public subnet:
+- Contains resources that need direct internet-facing connectivity.
+- Its route table has a default route: 0.0.0.0/0 -> Internet Gateway (IGW).
+- Typical resource: internet-facing Application Load Balancer.
+- A resource is not automatically internet-accessible merely because it is in a public subnet; addressing, routes and security rules must also permit the required traffic.
+
+Private subnet:
+- Contains resources that should not be directly reachable from the internet.
+- Typical resources: application servers, database servers and backend services.
+- It does not use a direct default route to the IGW.
+- If outbound internet access is required, its route table can use 0.0.0.0/0 -> NAT Gateway.
+
+## 3. Recommended 3-Tier Placement
+
+- Load Balancer: public subnet.
+- Application servers: private subnet.
+- Database server: private subnet.
+
+Traffic flow:
+Customers -> Load Balancer -> Application Server -> Database Server.
+
+The database should accept connections only from the authorized application tier, not from the entire internet.
+
+## 4. Security Group Design Example
+
+Example private IPs:
+- Web server: 10.0.1.10
+- Database server: 10.0.2.10
+
+Example security groups:
+- web-server-sg
+- database-sg
+
+Recommended database inbound rule:
+- Type: MySQL
+- Protocol: TCP
+- Port: 3306
+- Source: web-server-sg
+
+Using the application server's Security Group as the source is more restrictive than allowing 0.0.0.0/0 or the entire VPC.
+
+Security Groups control permitted traffic. Network placement alone does not replace security rules.
+
+## 5. NAT Gateway
+
+- A public NAT Gateway is placed in a public subnet.
+- It needs an Elastic IP address.
+- Its public subnet must have a default route to the IGW.
+- Private subnet route table: 0.0.0.0/0 -> NAT Gateway.
+- Traffic path: Private EC2 -> NAT Gateway -> IGW -> Internet.
+- It allows private resources to initiate outbound internet connections, such as downloading updates.
+- It does not allow unsolicited inbound internet connections to the private instances.
+- NAT Gateway is not in the normal inbound customer request path.
+
+## 6. Route Table Summary
+
+Public route table:
+- 10.0.0.0/16 -> local
+- 0.0.0.0/0 -> IGW
+
+Private route table (when outbound internet is needed):
+- 10.0.0.0/16 -> local
+- 0.0.0.0/0 -> NAT Gateway
+
+## 7. Bootcamp VPC Reference
+
+- Region: ap-south-2
+- VPC: cloud-bootcamp-vpc
+- VPC CIDR: 10.0.0.0/16
+- Public subnet: 10.0.1.0/24
+- Private subnet: 10.0.2.0/24
+- Internet Gateway: cloud-bootcamp-igw (igw-00c3ed1fc464d2a71)
+- Public route table: rtb-0ade4e89739b7a1f0
+- Private route table: rtb-0e6cec8cc0c739f42
+
+Note: Day 73 was completed as a design and learning exercise. No new AWS resources were created for the architecture drawing.
+
+## ⭐ MEMORY BOX ⭐
+
+- Public subnet = default route to IGW.
+- Private subnet = no direct default route to IGW.
+- Public-facing Load Balancer -> public subnet.
+- Application servers -> private subnet.
+- Database -> private subnet.
+- Database inbound port 3306 -> source should be the application Security Group.
+- NAT Gateway -> public subnet + Elastic IP + route to IGW.
+- Private outbound internet -> private route table -> NAT Gateway -> IGW.
+- NAT Gateway does not provide unsolicited inbound access.

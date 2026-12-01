@@ -1,0 +1,94 @@
+# DAY 73 — HANDS-ON PRACTICE
+
+OBJECTIVE:
+Understand Public vs Private Subnet Design and draw a 3-Tier Architecture.
+
+1. EXISTING VPC CONFIGURATION
+
+Region: ap-south-2
+VPC: cloud-bootcamp-vpc
+VPC CIDR: 10.0.0.0/16
+
+Public Subnet: 10.0.1.0/24
+Private Subnet: 10.0.2.0/24
+
+Internet Gateway:
+igw-00c3ed1fc464d2a71
+
+Public Route Table:
+rtb-0ade4e89739b7a1f0
+
+Private Route Table:
+rtb-0e6cec8cc0c739f42
+
+2. PRACTICE COMPLETED
+
+- Studied 2-Tier Architecture.
+- Studied 3-Tier Architecture.
+- Compared Public and Private Subnets.
+- Correctly placed Load Balancer in Public Subnet.
+- Correctly placed Application Servers in Private Subnet.
+- Correctly placed Database Server in Private Subnet.
+- Studied Database Security Group isolation.
+- Reviewed MySQL TCP port 3306.
+- Used Application Security Group as Database Security Group source.
+- Studied NAT Gateway placement.
+- Reviewed NAT Gateway outbound traffic flow.
+- Drew a handwritten 3-Tier Architecture.
+- Completed architecture review question successfully.
+
+3. IMPORTANT SECURITY GROUP RULE
+
+Database Inbound Rule:
+
+Type: MySQL
+Port: 3306
+Source: web-server-sg
+
+Database should accept connections only from the authorized application tier.
+
+4. ROUTING DESIGN
+
+PUBLIC ROUTE TABLE:
+
+10.0.0.0/16 → local
+0.0.0.0/0 → IGW
+
+PRIVATE ROUTE TABLE:
+
+10.0.0.0/16 → local
+0.0.0.0/0 → NAT Gateway
+
+5. NAT GATEWAY TRAFFIC FLOW
+
+Application Server
+       ↓
+NAT Gateway
+       ↓
+Internet Gateway
+       ↓
+Internet
+
+6. ARCHITECTURE DESIGN
+
+Internet / Customers
+       ↓
+Load Balancer (Public Subnet)
+       ↓
+Application Server (Private Subnet)
+       ↓
+Database Server (Private Subnet)
+
+NAT Gateway is placed in the Public Subnet and provides outbound internet access to private resources.
+
+7. OBSERVATION AND CONCLUSION
+
+A secure 3-Tier Architecture separates public-facing services from application processing and sensitive database storage.
+
+The Load Balancer receives customer requests.
+Application Servers process business logic.
+Database Server stores sensitive information.
+
+NAT Gateway allows private resources to initiate outbound internet connections without allowing unsolicited inbound internet connections.
+
+
