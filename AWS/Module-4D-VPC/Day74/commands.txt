@@ -1,0 +1,45 @@
+# DAY 74 – AWS CLI COMMANDS
+
+# 1. Check AWS CLI version
+aws --version
+
+# 2. Check configured region
+aws configure get region
+
+# 3. List VPCs
+aws ec2 describe-vpcs \
+  --query 'Vpcs[*].[CidrBlock,IsDefault,Tags[?Key==`Name`]|[0].Value,State,VpcId]' \
+  --output table
+
+# 4. List subnets of our custom VPC
+aws ec2 describe-subnets \
+  --filters "Name=vpc-id,Values=vpc-0d292b89cf34ffecc" \
+  --query 'Subnets[*].[AvailabilityZone,CidrBlock,Tags[?Key==`Name`]|[0].Value,MapPublicIpOnLaunch,SubnetId]' \
+  --output table
+
+# 5. List route table IDs and subnet associations
+aws ec2 describe-route-tables \
+  --query 'RouteTables[*].[RouteTableId,Associations[0].SubnetId]' \
+  --output table
+
+# 6. Inspect public route table
+aws ec2 describe-route-tables \
+  --route-table-ids rtb-0ade4e89739b7a1f0 \
+  --query 'RouteTables[0].Routes[*].[DestinationCidrBlock,GatewayId,State]' \
+  --output table
+
+# 7. Inspect private route table
+aws ec2 describe-route-tables \
+  --route-table-ids rtb-0e6cec8cc0c739f42 \
+  --query 'RouteTables[0].Routes[*].[DestinationCidrBlock,GatewayId,State]' \
+  --output table
+
+# 8. List Internet Gateways
+aws ec2 describe-internet-gateways \
+  --query 'InternetGateways[*].[InternetGatewayId,Attachments[0].VpcId,Attachments[0].State]' \
+  --output table
+
+# IMPORTANT:
+# --query selects fields.
+# --output table formats the output.
+# Save long queries and reuse them.

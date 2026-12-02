@@ -1,0 +1,101 @@
+# DAY 74 – HANDS-ON PRACTICE
+
+## Objective
+Practice AWS CLI commands to inspect VPC networking resources.
+
+## 1. AWS CLI Verification
+
+Checked AWS CLI installation using:
+
+aws --version
+
+Result: AWS CLI was installed and working.
+
+Checked configured Region:
+
+aws configure get region
+
+Result: ap-south-2
+
+## 2. VPC Inspection
+
+Executed describe-vpcs.
+
+Observed:
+
+Custom VPC:
+CIDR: 10.0.0.0/16
+Default: False
+VPC ID: vpc-0d292b89cf34ffecc
+
+Default VPC:
+CIDR: 172.31.0.0/16
+Default: True
+VPC ID: vpc-0cee97d2f8bed396e
+
+## 3. Subnet Inspection
+
+Executed describe-subnets with a VPC filter.
+
+Public Subnet:
+10.0.1.0/24
+AZ: ap-south-2a
+ID: subnet-09dc591ea8b942722
+
+Private Subnet:
+10.0.2.0/24
+AZ: ap-south-2b
+ID: subnet-087f774f75b46d4ba
+
+Both showed MapPublicIpOnLaunch = False.
+
+## 4. Route Table Inspection
+
+Public Route Table:
+ID: rtb-0ade4e89739b7a1f0
+
+Routes:
+10.0.0.0/16 -> local (active)
+0.0.0.0/0 -> igw-00c3ed1fc464d2a71 (active)
+
+Private Route Table:
+ID: rtb-0e6cec8cc0c739f42
+
+Route:
+10.0.0.0/16 -> local (active)
+
+## 5. Internet Gateway Inspection
+
+Executed describe-internet-gateways.
+
+Confirmed our custom IGW:
+
+ID: igw-00c3ed1fc464d2a71
+Attached VPC: vpc-0d292b89cf34ffecc
+State: available
+
+## 6. Troubleshooting
+
+An earlier query returned:
+
+Row should have 1 elements, instead it has 2.
+
+The issue was with the table query structure.
+
+Simplifying the query and inspecting route tables separately produced readable results.
+
+The terminal also appeared unresponsive while displaying large output. Closing and reopening the terminal resolved the issue.
+
+## 7. Conclusion
+
+Successfully practiced AWS CLI resource inspection.
+
+Verified:
+- VPCs
+- Subnets
+- Route table associations
+- Public route table routes
+- Private route table routes
+- Internet Gateway attachments
+
+No AWS resources were created or modified during today's CLI inspection.

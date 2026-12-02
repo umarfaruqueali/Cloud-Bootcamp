@@ -1,0 +1,87 @@
+# DAY 74 – AWS CLI PRACTICE
+
+## 1. Objective
+Practice AWS CLI commands to inspect VPCs, subnets, route tables and Internet Gateways.
+
+## 2. Commands and Concepts
+
+1. aws --version
+   Checks AWS CLI installation and version.
+
+2. aws configure get region
+   Displays the configured default AWS Region.
+
+3. describe-vpcs
+   Displays VPC information.
+
+4. describe-subnets
+   Displays subnet information such as CIDR, AZ and subnet ID.
+
+5. describe-route-tables
+   Displays route table IDs, associations and routes.
+
+6. describe-internet-gateways
+   Displays Internet Gateway IDs and VPC attachments.
+
+## 3. Important CLI Options
+
+--query
+Selects only the required fields from AWS output.
+
+--output table
+Displays selected information in table format.
+
+--filters
+Filters resources based on specified conditions.
+
+## 4. Our AWS Environment
+
+Region: ap-south-2
+
+Custom VPC:
+Name: cloud-bootcamp-vpc
+CIDR: 10.0.0.0/16
+ID: vpc-0d292b89cf34ffecc
+
+Public Subnet:
+CIDR: 10.0.1.0/24
+AZ: ap-south-2a
+
+Private Subnet:
+CIDR: 10.0.2.0/24
+AZ: ap-south-2b
+
+## 5. Route Table Verification
+
+Public Route Table:
+ID: rtb-0ade4e89739b7a1f0
+
+10.0.0.0/16 -> local
+0.0.0.0/0 -> Internet Gateway
+
+Private Route Table:
+ID: rtb-0e6cec8cc0c739f42
+
+10.0.0.0/16 -> local
+
+No direct IGW route.
+
+## 6. Important Learning
+
+- AWS CLI output can be very large.
+- Use --query to select useful fields.
+- Use --output table for readable output.
+- Inspect individual resources when combined output becomes confusing.
+- JMESPath queries need correct row and column structure.
+
+## ⭐ MEMORY BOX ⭐
+
+describe = Inspect AWS resources
+--query = Select required information
+--output table = Display as a table
+--filters = Narrow down results
+
+Remember:
+Understand the query structure.
+Do not memorize every long command.
+Save frequently used commands for reuse.
