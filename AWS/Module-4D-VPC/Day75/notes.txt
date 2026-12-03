@@ -1,0 +1,2 @@
+#Mini Lab 1
+Objective: Launch EC2 in Public Scbnet.
