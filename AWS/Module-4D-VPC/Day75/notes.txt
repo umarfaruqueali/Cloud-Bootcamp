@@ -1,3 +1,52 @@
-#Mini Lab 1
-Objective: Launch EC2 in Public Scbnet.
-current-status: Launch postponed
+# DAY 75 — EC2 PUBLIC SUBNET MINI LAB
+
+## Objective
+Launch an EC2 instance in a public subnet and deploy a basic website.
+
+## Architecture
+Internet → Internet Gateway → Public Route Table → Public Subnet → Security Group → EC2 → Nginx → index.html
+
+## AWS Configuration
+- VPC: cloud-bootcamp-vpc
+- VPC CIDR: 10.0.0.0/16
+- Subnet: public-subnet-1
+- Subnet CIDR: 10.0.1.0/24
+- Route: 0.0.0.0/0 → Internet Gateway
+- EC2: Day75-Public-EC2
+- Instance type: t3.micro
+- OS: Ubuntu
+- Private IP: 10.0.1.136
+- Public IP: 40.192.38.143
+- Security Group: Day75-Public-SG
+
+## Security Group Rules
+- SSH: TCP 22, restricted to my IP
+- HTTP: TCP 80, source 0.0.0.0/0
+
+## Linux & Web Server
+- Connected to EC2 using SSH and a PEM key.
+- Installed Nginx using apt.
+- Verified service using systemctl.
+- Created index.html.
+- Copied it to /var/www/html/index.html.
+- Verified the website using the public IPv4 address.
+
+## Important Concepts
+- Public subnet requires a route to an Internet Gateway.
+- EC2 needs a public IPv4 address for direct public IPv4 access.
+- Security groups control inbound and outbound traffic.
+- SSH uses port 22; HTTP uses port 80.
+- Nginx serves web content from its configured document root.
+
+## Memory Box
+VPC = Private network
+Subnet = Network division
+Route table = Traffic direction
+IGW = Internet connection
+Security Group = Virtual firewall
+EC2 = Virtual server
+SSH = Remote terminal access
+Nginx = Web server
+HTTP = Port 80
+
+**Result:** Successfully deployed and accessed a webpage hosted on an EC2 instance.

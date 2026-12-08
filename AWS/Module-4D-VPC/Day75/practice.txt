@@ -1,1 +1,44 @@
-#Practice
+# DAY 75 — PRACTICAL LAB
+
+## Lab: Deploy a Website on EC2 Public Subnet
+
+### 1. EC2 Launch
+- Launched Day75-Public-EC2.
+- Selected cloud-bootcamp-vpc.
+- Selected public-subnet-1 (10.0.1.0/24).
+- Enabled auto-assign public IP.
+- Selected Day75-EC2-Key.pem.
+- Created Day75-Public-SG.
+
+### 2. Instance Details
+- Instance ID: i-0d8b33f92c89aba7b
+- Private IP: 10.0.1.136
+- Public IP: 40.192.38.143
+- Instance type: t3.micro
+- OS: Ubuntu
+
+### 3. SSH
+Connected successfully from local Ubuntu terminal using the PEM key.
+
+### 4. Nginx
+Installed Nginx and verified:
+Active: active (running)
+
+### 5. Website
+Created index.html inside /home/ubuntu/cloud-practice.
+
+Copied it to:
+/var/www/html/index.html
+
+### 6. Security Group
+Added inbound HTTP TCP port 80 from 0.0.0.0/0.
+SSH TCP port 22 remained restricted to my IP.
+
+### 7. Verification
+Opened:
+http://40.192.38.143
+
+Result: Website successfully displayed in browser.
+
+### Conclusion
+Successfully launched a public EC2 instance, connected through SSH, installed Nginx and deployed a publicly accessible HTML webpage.#Practice

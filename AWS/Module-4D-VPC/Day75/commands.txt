@@ -1,0 +1,33 @@
+# DAY 75 — COMMANDS USED
+
+## SSH Connection
+ssh -i ~/.ssh/Day75-EC2-Key.pem ubuntu@40.192.38.143
+
+## Linux Exploration
+whoami
+pwd
+df -h
+ls -a
+ls -l
+
+## File Creation
+mkdir cloud-practice
+cd cloud-practice
+nano index.html
+cat index.html
+
+## Nginx Installation
+sudo apt update
+sudo apt install nginx -y
+
+## Nginx Service
+sudo systemctl status nginx
+
+## Website Deployment
+sudo cp ~/cloud-practice/index.html /var/www/html/index.html
+cat /var/www/html/index.html
+
+## SSH Key Permissions (Local)
+chmod 400 ~/.ssh/Day75-EC2-Key.pem
+
+Note: AWS Console was used for EC2, VPC and Security Group configuration. No AWS CLI commands were used.
