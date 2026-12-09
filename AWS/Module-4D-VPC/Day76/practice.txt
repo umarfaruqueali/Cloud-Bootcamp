@@ -1,0 +1,20 @@
+# DAY 76 — PRACTICE #
+
+Objective: Understand private EC2 architecture.
+
+1. Verified private route table.
+2. Confirmed private-subnet-1 association.
+3. Verified local-only routing.
+4. Checked public IPv4 auto-assignment setting.
+5. Studied private EC2 connectivity.
+6. Compared Bastion, SSM Session Manager and VPN.
+7. Designed Bastion-to-private-EC2 SSH access.
+8. Identified Security Group reference for SSH.
+
+RESULT:
+Private subnet architecture verified.
+Private EC2 launch studied theoretically.
+No additional EC2, NAT Gateway or paid resources created.
+
+IMPORTANT:
+This was a theory-based lab, not an actual private EC2 deployment.

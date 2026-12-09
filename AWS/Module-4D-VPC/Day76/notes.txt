@@ -1,0 +1,36 @@
+# DAY 76 #
+Module 4D — Private EC2
+
+OBJECTIVE:
+Understand EC2 deployment in a private subnet.
+
+1. PRIVATE SUBNET
+- Has no direct route to an Internet Gateway.
+- EC2 normally has only a private IPv4 address.
+- Communicates within the VPC through local routing.
+- Auto-assign public IPv4 should be OFF.
+
+2. PRIVATE EC2 ACCESS
+- Bastion Host: Public EC2 used as a secure SSH entry point.
+- Systems Manager Session Manager: Managed access without inbound SSH.
+- VPN: Secure connection between a computer/network and VPC.
+
+3. BASTION HOST FLOW
+Laptop → Internet → Bastion EC2 → Private EC2
+
+4. SECURITY GROUPS
+- Bastion inbound: SSH TCP 22 from trusted administrator IP (/32).
+- Private EC2 inbound: SSH TCP 22 from Bastion Security Group.
+- Never expose private EC2 SSH to 0.0.0.0/0.
+
+5. NAT GATEWAY
+- Allows private subnet resources to initiate outbound internet connections.
+- Does not allow unsolicited inbound internet connections.
+- Has ongoing costs; avoid unnecessary NAT Gateway creation.
+
+⭐ MEMORY BOX ⭐
+Public subnet = Route to IGW.
+Private subnet = No direct route to IGW.
+Bastion = Controlled SSH entry point.
+NAT = Outbound internet for private resources.
+Security Group reference = Trust another SG, not a fixed IP.
