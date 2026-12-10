@@ -1,0 +1,47 @@
+# DAY 77 — HANDS-ON PRACTICE #
+
+1. Reviewed custom VPC:
+   cloud-bootcamp-vpc
+   CIDR: 10.0.0.0/16
+
+2. Reviewed public subnet:
+   public-subnet-1
+   CIDR: 10.0.1.0/24
+
+3. Reviewed private subnet:
+   private-subnet-1
+   CIDR: 10.0.2.0/24
+
+4. Inspected public route table:
+   10.0.0.0/16 → local
+   0.0.0.0/0 → Internet Gateway
+
+5. Inspected private route table:
+   10.0.0.0/16 → local
+   No direct IGW route.
+
+6. Inspected Security Group:
+   HTTP TCP 80 → 0.0.0.0/0
+   SSH TCP 22 → trusted IP /32
+
+7. Inspected custom Network ACL:
+   Associated with public-subnet-1
+   and private-subnet-1.
+   Reviewed inbound and outbound rules.
+
+8. Reviewed return traffic:
+   Security Group is stateful.
+   NACL is stateless.
+   Ephemeral ports are used by clients.
+
+9. Reviewed bastion architecture:
+   Administrator → Bastion → Private EC2.
+
+10. EC2 cost safety:
+    Day75-Public-EC2 stopped.
+    No public IPv4 address while stopped.
+
+RESULT:
+Architecture review completed.
+Packet-flow understanding verified.
+Quiz score: 10/10.

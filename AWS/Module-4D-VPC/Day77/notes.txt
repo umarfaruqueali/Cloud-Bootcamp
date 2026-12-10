@@ -1,0 +1,96 @@
+# DAY 77 — AWS NETWORKING ARCHITECTURE REVIEW #
+
+OBJECTIVE:
+Understand complete packet flow between the internet and EC2.
+
+1. INTERNET TRAFFIC FLOW
+
+Browser
+   ↓
+Internet
+   ↓
+Internet Gateway (IGW)
+   ↓
+VPC Route Table
+   ↓
+Public Subnet
+   ↓
+Network ACL
+   ↓
+Security Group
+   ↓
+EC2 Instance
+   ↓
+Nginx Web Server
+   ↓
+HTML Response
+
+2. ROUTE TABLE
+
+Example:
+10.0.0.0/16 → local
+0.0.0.0/0 → IGW
+
+• local: communication within VPC.
+• 0.0.0.0/0: default route for other IPv4 destinations.
+• Route table selects the next hop.
+• Public subnet requires a route to IGW.
+• EC2 requires public IPv4 for direct IPv4 internet access.
+
+3. SECURITY GROUP
+
+• Stateful virtual firewall.
+• Controls inbound and outbound traffic.
+• Automatically permits response traffic for allowed connections.
+• Can reference another Security Group as source.
+
+Example:
+HTTP → TCP 80
+SSH → TCP 22
+
+4. NETWORK ACL (NACL)
+
+• Stateless subnet-level firewall.
+• Checks inbound AND outbound traffic separately.
+• Rules evaluated in ascending order.
+• First matching rule decides Allow/Deny.
+• Supports Allow and Deny rules.
+• Response traffic must independently match an outbound rule.
+
+5. RETURN TRAFFIC
+
+Browser → Server:
+Destination port 80.
+
+Server → Browser:
+Destination = browser's ephemeral port.
+
+Security Group:
+Automatically permits response traffic.
+
+NACL:
+Must explicitly allow response traffic.
+
+6. BASTION HOST
+
+Administrator
+   ↓ SSH
+Bastion EC2 (Public Subnet)
+   ↓ SSH using private IP
+Private EC2 (Private Subnet)
+
+Private EC2 Security Group:
+Inbound TCP 22 → Bastion Security Group.
+
+• Private EC2 needs no public IP.
+• No direct internet exposure.
+• Bastion provides controlled SSH access.
+
+⭐ MEMORY BOX ⭐
+
+Route Table = Where traffic goes.
+IGW = Internet connectivity.
+Security Group = Stateful firewall.
+NACL = Stateless subnet firewall.
+Ephemeral Port = Temporary client-side port.
+Bastion = Secure entry point to private EC2.

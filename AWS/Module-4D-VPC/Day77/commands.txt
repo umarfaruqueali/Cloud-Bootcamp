@@ -1,0 +1,27 @@
+# DAY 77 — COMMANDS #
+
+AWS CLI architecture inspection:
+
+aws ec2 describe-vpcs
+
+aws ec2 describe-subnets
+
+aws ec2 describe-route-tables
+
+aws ec2 describe-internet-gateways
+
+aws ec2 describe-security-groups
+
+aws ec2 describe-network-acls
+
+Useful Linux networking commands:
+
+ip addr
+ip route
+hostname -I
+ping <destination>
+curl -I http://<public-ip>
+
+Note:
+These Linux commands inspect network configuration
+and connectivity. AWS CLI commands inspect AWS resources.
