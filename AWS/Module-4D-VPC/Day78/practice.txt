@@ -1,0 +1,83 @@
+# DAY 78 — HANDS-ON PRACTICE #
+
+PROJECT:
+Troubleshooting an unreachable EC2 website.
+
+RESOURCE:
+Day75-Public-EC2
+
+INSTANCE ID:
+i-0d8b33f92c89aba7b
+
+PUBLIC IP:
+16.112.18.61
+
+VPC:
+cloud-bootcamp-vpc
+
+SUBNET:
+public-subnet-1
+
+SECURITY GROUP:
+Day75-Public-SG
+
+ROUTE TABLE:
+rtb-0ade4e89739b7a1f0
+
+INTERNET GATEWAY:
+igw-00c3ed1fc464d2a71
+
+--------------------------------
+
+LAB 1 — SECURITY GROUP BUG
+
+1. Started EC2.
+2. Verified website accessibility.
+3. Changed HTTP source to My IP (/32).
+4. Tested access from another public IP.
+5. Confirmed website was blocked.
+6. Restored HTTP source to 0.0.0.0/0.
+
+RESULT: SUCCESS
+
+--------------------------------
+
+LAB 2 — ROUTE TABLE BUG
+
+1. Removed 0.0.0.0/0 → IGW.
+2. Kept 10.0.0.0/16 → local.
+3. Tested website.
+4. Browser showed connection timeout.
+5. Diagnosed missing internet route.
+6. Restored default IGW route.
+7. Verified website accessibility.
+
+RESULT: SUCCESS
+
+--------------------------------
+
+LAB 3 — INTERNET GATEWAY
+
+1. Opened Internet Gateways.
+2. Verified cloud-bootcamp-igw attachment.
+3. Attempted to detach IGW.
+4. AWS rejected the operation because
+   the VPC had mapped public IPv4 addresses.
+5. No configuration changes were made.
+
+RESULT: CONSTRAINT UNDERSTOOD
+
+--------------------------------
+
+FINAL VERIFICATION
+
+[✓] EC2 running during testing
+[✓] HTTP inbound rule restored
+[✓] SSH restriction preserved
+[✓] Public route restored
+[✓] IGW attached to correct VPC
+[✓] Website accessible
+
+CLEANUP:
+Stop EC2 after completing the lab.
+Keep original networking configuration.

@@ -1,0 +1,106 @@
+# DAY 78 — AWS NETWORK TROUBLESHOOTING #
+
+OBJECTIVE:
+Troubleshoot unreachable EC2 by checking:
+1. Security Group (SG)
+2. Route Table (RT)
+3. Internet Gateway (IGW)
+
+1. SECURITY GROUP TROUBLESHOOTING
+
+Purpose: Controls inbound and outbound traffic at instance level.
+
+HTTP rule:
+Type: HTTP
+Port: 80
+Source: 0.0.0.0/0
+
+SSH rule:
+Type: SSH
+Port: 22
+Source: Trusted IP/32
+
+Bug introduced:
+Changed HTTP source from 0.0.0.0/0 to a single IP/32.
+
+Result:
+Only requests from the allowed public IP could access the website.
+
+Fix:
+Restored HTTP source to 0.0.0.0/0.
+
+2. ROUTE TABLE TROUBLESHOOTING
+
+Correct public route table:
+
+Destination       Target
+10.0.0.0/16       local
+0.0.0.0/0         IGW
+
+Bug introduced:
+Removed the default route:
+0.0.0.0/0 → IGW
+
+Result:
+Website became unreachable.
+Browser showed connection timeout.
+
+Fix:
+Restored 0.0.0.0/0 → IGW.
+
+Important:
+Route table determines the next hop.
+It does not authorize traffic.
+
+3. INTERNET GATEWAY TROUBLESHOOTING
+
+IGW: cloud-bootcamp-igw
+ID: igw-00c3ed1fc464d2a71
+
+VPC: cloud-bootcamp-vpc
+
+Purpose:
+Provides internet connectivity to a VPC.
+
+Verification:
+- IGW must be attached to the correct VPC.
+- Public route table must point to the correct IGW.
+
+Lab observation:
+Attempted to detach IGW.
+AWS rejected the operation because the VPC
+had mapped public IPv4 addresses.
+
+No detachment was performed.
+
+4. TROUBLESHOOTING APPROACH
+
+When EC2 website is unreachable:
+
+1. Check EC2 instance state.
+2. Check public IPv4 address.
+3. Check Security Group inbound HTTP rule.
+4. Check public subnet route table.
+5. Verify 0.0.0.0/0 → IGW.
+6. Verify IGW attachment to correct VPC.
+7. Check NACL inbound and outbound rules.
+8. Check whether the application (Nginx) is running.
+
+5. IMPORTANT CONCEPTS
+
+- SG filters traffic at instance level.
+- Route Table determines traffic destination.
+- IGW connects VPC to the internet.
+- Public subnet needs a route to IGW.
+- EC2 needs public IPv4 for direct public IPv4 access.
+- Browser timeout does not always mean EC2 is stopped.
+- Change one component at a time while troubleshooting.
+
+⭐ MEMORY BOX ⭐
+
+SG = Traffic permission
+RT = Traffic direction
+IGW = Internet connectivity
+
+Always check:
+EC2 → SG → NACL → Route Table → IGW
