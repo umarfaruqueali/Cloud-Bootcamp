@@ -1,0 +1,243 @@
+# MODULE 4D — AWS VPC & NETWORKING #
+# COMPLETE ARCHITECTURE NOTES #
+
+1. VPC ARCHITECTURE
+
+VPC CIDR: 10.0.0.0/16
+
+PUBLIC SUBNET:
+CIDR: 10.0.1.0/24
+Route Table:
+10.0.0.0/16 -> local
+0.0.0.0/0 -> IGW
+
+NACL -> Security Group -> Public EC2
+EC2: Ubuntu + Nginx
+Private IP: 10.0.1.136
+Public IPv4: Dynamically assigned
+
+PRIVATE SUBNET:
+CIDR: 10.0.2.0/24
+Route Table:
+10.0.0.0/16 -> local
+
+NACL -> Security Group -> Private EC2
+Purpose: Database / Backend
+No Public IPv4
+
+INTERNET GATEWAY:
+Attached to VPC.
+Provides internet connectivity and public/private
+IPv4 mapping.
+
+2. IMPORTANT COMPONENTS
+
+VPC:
+- Logically isolated virtual network.
+- Contains subnets, route tables and gateways.
+
+SUBNET:
+- Divides VPC into smaller IP ranges.
+- Public subnet: Route to IGW.
+- Private subnet: No direct IGW route.
+
+INTERNET GATEWAY (IGW):
+- Connects VPC to internet.
+- Attached to VPC, not directly to subnet.
+- Public IPv4 mapping.
+- Requires correct route and security rules.
+
+ROUTE TABLE:
+- Determines next hop for traffic.
+- Local route enables internal VPC communication.
+- Every subnet is associated with a route table.
+
+NETWORK ACL (NACL):
+- Subnet-level firewall.
+- Stateless.
+- Supports ALLOW and DENY.
+- Rules evaluated in ascending order.
+- First matching rule wins.
+- Inbound and outbound checked independently.
+
+SECURITY GROUP (SG):
+- Instance/ENI-level firewall.
+- Stateful.
+- Supports ALLOW rules only.
+- Return traffic automatically allowed
+  for permitted connections.
+
+3. INCOMING TRAFFIC (INTERNET -> EC2)
+
+Example: HTTP request on port 80.
+
+1. Browser sends request to EC2 public IPv4.
+2. IGW maps public destination IP to private IP.
+3. VPC delivers packet to destination subnet.
+4. NACL checks inbound rules.
+5. SG checks inbound TCP port 80.
+6. EC2 receives request.
+7. Nginx serves webpage.
+
+FLOW:
+Internet -> IGW -> VPC delivery -> NACL Inbound
+-> SG Inbound -> EC2 -> Nginx
+
+4. OUTGOING TRAFFIC (EC2 -> INTERNET)
+
+1. Nginx generates HTTP response.
+2. SG automatically permits response traffic.
+3. NACL checks outbound rules.
+4. Route table matches internet destination:
+   0.0.0.0/0 -> IGW
+5. IGW maps private source IP to public IPv4.
+6. Response travels to browser.
+
+FLOW:
+Nginx -> EC2 -> SG -> NACL Outbound
+-> Route Table -> IGW -> Internet -> Browser
+
+5. SECURITY GROUP vs NACL
+
+SECURITY GROUP:
+- Instance/ENI level.
+- Stateful.
+- ALLOW only.
+- Return traffic automatic.
+
+NETWORK ACL:
+- Subnet level.
+- Stateless.
+- ALLOW and DENY.
+- Return traffic needs separate rules.
+
+MEMORY:
+SG = Instance security
+NACL = Subnet security
+RT = Traffic direction
+IGW = Internet connectivity
+
+6. BASTION HOST
+
+Bastion Host = Public EC2 used as secure
+SSH entry point to private EC2.
+
+Administrator Laptop
+       |
+       | SSH TCP 22
+       v
+Public EC2 / Bastion
+       |
+       | SSH TCP 22
+       | Private IP
+       v
+Private EC2 / Database
+
+SECURITY:
+- Bastion SG: SSH 22 from trusted public IP /32.
+- Private EC2 SG: SSH 22 from Bastion SG.
+- Private EC2 has no public IPv4.
+
+Alternatives:
+- AWS Systems Manager Session Manager.
+- VPN.
+
+7. NAT GATEWAY
+
+- Allows private resources to initiate outbound
+  internet connections.
+- Does not allow unsolicited inbound connections.
+- Private RT can use:
+  0.0.0.0/0 -> NAT Gateway
+- NAT Gateway has a cost.
+
+8. IMPORTANT PORTS
+
+SSH       TCP 22
+HTTP      TCP 80
+HTTPS     TCP 443
+MySQL     TCP 3306
+
+EPHEMERAL PORTS:
+Temporary client-side ports used during
+communication and response traffic.
+
+9. TROUBLESHOOTING UNREACHABLE EC2
+
+Check in this order:
+
+1. EC2 state -> Running?
+2. Public IPv4 -> Assigned?
+3. Security Group -> HTTP 80 allowed?
+4. NACL -> Inbound and outbound allowed?
+5. Route Table -> 0.0.0.0/0 -> IGW?
+6. IGW -> Attached to correct VPC?
+7. Application -> Is Nginx running?
+
+IMPORTANT:
+- Route table selects next hop, not permission.
+- SG and NACL must both permit traffic.
+- Browser timeout does not always mean EC2 stopped.
+- Change one component at a time.
+
+10. IMPORTANT AWS CONCEPTS
+
+- Public subnet has a route to IGW.
+- Direct public IPv4 access also requires
+  a public IPv4 address and correct security rules.
+- IGW attachment alone does not make every
+  subnet public.
+- Private local route does not provide internet.
+- SG is stateful; NACL is stateless.
+- Multiple devices behind one router/hotspot
+  can share the same public IP.
+- Auto-assigned public IPv4 may change after
+  stopping and restarting EC2.
+
+11. LAB CONFIGURATION
+
+VPC:
+cloud-bootcamp-vpc
+10.0.0.0/16
+
+PUBLIC SUBNET:
+public-subnet-1
+10.0.1.0/24
+
+PRIVATE SUBNET:
+private-subnet-1
+10.0.2.0/24
+
+PUBLIC ROUTE TABLE:
+rtb-0ade4e89739b7a1f0
+
+PRIVATE ROUTE TABLE:
+rtb-0e6cec8cc0c739f42
+
+INTERNET GATEWAY:
+cloud-bootcamp-igw
+igw-00c3ed1fc464d2a71
+
+PUBLIC EC2:
+Day75-Public-EC2
+Private IP: 10.0.1.136
+
+⭐ MEMORY BOX ⭐
+
+VPC = Network
+Subnet = Network division
+IGW = Internet connection
+RT = Traffic direction
+NACL = Subnet firewall
+SG = Instance firewall
+NAT = Private subnet outbound internet
+Bastion = Secure SSH entry point
+
+INCOMING:
+IGW -> NACL -> SG -> EC2
+
+OUTGOING:
+SG -> NACL -> RT -> IGW
+
+SG = STATEFUL
+NACL = STATELESS

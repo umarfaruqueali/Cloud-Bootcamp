@@ -1,0 +1,107 @@
+# MODULE 4D — HANDS-ON PRACTICE #
+
+DAY 75 — PUBLIC EC2 MINI LAB
+
+- Launched Ubuntu EC2 in public subnet.
+- Configured Security Group.
+- Allowed SSH TCP 22 from trusted IP.
+- Allowed HTTP TCP 80.
+- Connected through SSH.
+- Installed Nginx.
+- Created custom index.html.
+- Deployed website.
+- Verified website through public IPv4.
+
+DAY 76 — PRIVATE EC2 CONCEPTS
+
+- Verified private subnet route table.
+- Confirmed local route only.
+- Verified auto-assign public IPv4 OFF.
+- Studied private EC2 access.
+- Learned Bastion Host, SSM and VPN.
+- Designed public Bastion + private Database
+  architecture.
+- Avoided unnecessary NAT Gateway charges.
+
+DAY 77 — PACKET FLOW & SECURITY
+
+- Reviewed public route table.
+- Studied incoming traffic.
+- Studied outgoing traffic.
+- Verified Security Group rules.
+- Inspected NACL associations.
+- Compared SG and NACL.
+- Practised packet-flow troubleshooting.
+- Completed certification-style quiz: 10/10.
+
+DAY 78 — TROUBLESHOOTING LAB
+
+RESOURCE:
+Day75-Public-EC2
+
+PUBLIC IPv4 DURING LAB:
+16.112.18.61
+
+BUG 1 — SECURITY GROUP
+
+1. Changed HTTP source from 0.0.0.0/0
+   to a single public IP /32.
+2. Tested from another public IP.
+3. Website became inaccessible.
+4. Restored HTTP source to 0.0.0.0/0.
+
+RESULT: FIXED
+
+BUG 2 — ROUTE TABLE
+
+1. Removed 0.0.0.0/0 -> IGW.
+2. Kept 10.0.0.0/16 -> local.
+3. Website showed connection timeout.
+4. Diagnosed missing internet route.
+5. Restored default IGW route.
+6. Website became accessible.
+
+RESULT: FIXED
+
+BUG 3 — INTERNET GATEWAY
+
+1. Verified IGW attachment.
+2. Attempted IGW detachment.
+3. AWS rejected detachment because the VPC
+   had mapped public IPv4 addresses.
+4. No detachment was performed.
+5. Original configuration remained intact.
+
+RESULT: CONSTRAINT UNDERSTOOD
+
+DAY 79 — ARCHITECTURE REVISION
+
+- Drew complete VPC from memory.
+- Included public and private subnets.
+- Added IGW and route tables.
+- Added NACL and Security Groups.
+- Added public EC2 + Nginx.
+- Added private EC2 / Database.
+- Added Bastion Host access path.
+- Reviewed incoming and outgoing traffic.
+- Corrected subnet placement.
+
+RESULT: ARCHITECTURE REVISION COMPLETED
+
+FINAL CHECKLIST
+
+[✓] Public subnet architecture
+[✓] Private subnet architecture
+[✓] Route tables
+[✓] Internet Gateway
+[✓] Security Groups
+[✓] Network ACL
+[✓] Bastion Host
+[✓] NAT Gateway concepts
+[✓] Incoming/outgoing packet flow
+[✓] Troubleshooting
+[✓] Architecture redraw
+
+CLEANUP:
+Stop EC2 after completing practice.
+Keep original networking configuration.
