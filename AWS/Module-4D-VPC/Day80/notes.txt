@@ -1,0 +1,332 @@
+# DAY 80 — MODULE 4D MOCK TEST & INTERVIEW REVISION #
+## AWS VPC, SUBNETS & NETWORKING
+
+### PART 1 — TODAY'S MOCK TEST (10 QUESTIONS)
+
+**Q1. What makes a subnet public?**
+
+Answer: A subnet is public when its associated route table contains a route to an Internet Gateway.
+
+Example:
+`0.0.0.0/0 -> IGW`
+
+Remember:
+- Public IPv4 is needed for direct public IPv4 communication.
+- A Security Group alone cannot make a subnet public.
+- IGW attachment alone does not make every subnet public.
+
+**Q2. Private EC2 needs internet access for software updates without direct internet exposure. Which component is required?**
+
+Answer: NAT Gateway in a public subnet.
+
+Traffic:
+Private EC2 -> Private RT -> NAT Gateway -> IGW -> Internet
+
+NAT Gateway:
+- Allows outbound connections initiated by private resources.
+- Does not allow unsolicited inbound connections.
+- Has additional AWS charges.
+
+**Q3. Difference between Security Group and NACL?**
+
+Answer:
+- Security Group = Stateful.
+- NACL = Stateless.
+
+| Security Group | NACL |
+|---|---|
+| Instance/ENI level | Subnet level |
+| Stateful | Stateless |
+| ALLOW rules only | ALLOW and DENY |
+| Return traffic automatic | Return traffic checked separately |
+| All applicable rules evaluated | First matching rule wins |
+
+**Q4. EC2 has HTTP access allowed, but route table contains only the local route. What is wrong?**
+
+Answer: Missing default route to IGW.
+
+Required:
+`0.0.0.0/0 -> IGW`
+
+The local route only enables communication within the VPC CIDR.
+
+**Q5. How does an administrator access a private EC2 without a public IPv4?**
+
+Answer: Through a Bastion Host.
+
+Flow:
+Administrator Laptop
+-> Public EC2 / Bastion
+-> Private EC2 using private IP
+
+Security:
+- Bastion SG: SSH 22 from trusted administrator IP.
+- Private EC2 SG: SSH 22 from Bastion SG.
+
+**Q6. SG allows HTTP, NACL allows inbound HTTP but denies all outbound traffic. What happens?**
+
+Answer: Request may reach EC2, but response traffic is blocked by NACL.
+
+Reason:
+- NACL is stateless.
+- Both inbound and outbound rules are evaluated independently.
+- Stateful SG cannot override a NACL restriction.
+
+**Q7. Which IP belongs to subnet 10.0.2.0/24?**
+
+Answer: `10.0.2.50`
+
+Usable IPv4 range:
+- Network address: 10.0.2.0
+- First usable: 10.0.2.1
+- Last usable: 10.0.2.254
+- Broadcast: 10.0.2.255
+
+**Q8. IGW is attached to a different VPC while the route table references it. What is wrong?**
+
+Answer: IGW must be attached to the same VPC whose route table references it.
+
+**Q9. Why can public IPv4 change after stopping and restarting EC2?**
+
+Answer:
+- Auto-assigned public IPv4 can be released when EC2 stops.
+- AWS may assign a new public IPv4 on restart.
+- Private IPv4 normally remains associated with the network interface.
+- Elastic IP is a static public IPv4 address.
+
+**Q10. Network configuration is correct, but website is unreachable. What should be checked next?**
+
+Answer: Check whether Nginx is running and listening on port 80.
+
+Linux commands:
+`sudo systemctl status nginx`
+`sudo systemctl start nginx`
+`sudo systemctl enable nginx`
+`sudo ss -tlnp | grep :80`
+
+These commands are executed on the Ubuntu EC2 instance.
+
+---
+
+### PART 2 — ADDITIONAL INTERVIEW QUESTIONS
+
+**Q11. What is a VPC?**
+
+Answer:
+A Virtual Private Cloud is a logically isolated virtual network in AWS where we launch and manage cloud resources.
+
+**Q12. What is a CIDR block?**
+
+Answer:
+CIDR (Classless Inter-Domain Routing) represents an IP address range using network prefix notation.
+
+Example:
+`10.0.0.0/16`
+
+A /16 prefix means 16 network bits.
+
+**Q13. How many IPv4 addresses are available in a /24 subnet?**
+
+Answer:
+256 total addresses.
+
+AWS reserves 5 IPv4 addresses in every subnet.
+
+Usable addresses = 251.
+
+**Q14. Can two subnets in the same VPC have overlapping CIDR blocks?**
+
+Answer:
+No. Subnet CIDR blocks within a VPC must not overlap.
+
+**Q15. Can a private subnet communicate with a public subnet in the same VPC?**
+
+Answer:
+Yes. The local route in the VPC route table enables communication between subnets, subject to Security Group and NACL rules.
+
+**Q16. Does an Internet Gateway perform NAT?**
+
+Answer:
+Yes. For public IPv4 communication, IGW performs one-to-one mapping between an EC2 private IPv4 and its public IPv4.
+
+**Q17. Does attaching an IGW automatically provide internet access to EC2?**
+
+Answer:
+No. Requirements include:
+- IGW attached to the VPC.
+- Subnet route table points to IGW.
+- EC2 has a public IPv4 or Elastic IP.
+- Security Group and NACL permit traffic.
+
+**Q18. What is the difference between NAT Gateway and Internet Gateway?**
+
+Answer:
+
+IGW:
+- Enables internet connectivity for public IPv4 resources.
+- Attached to VPC.
+- Supports inbound and outbound communication when permitted.
+
+NAT Gateway:
+- Provides outbound internet connectivity for private resources.
+- Deployed in a public subnet.
+- Does not permit unsolicited inbound connections.
+
+**Q19. What happens if an inbound NACL rule allows traffic but outbound NACL blocks it?**
+
+Answer:
+Incoming request may reach the instance, but response traffic cannot leave through the subnet.
+
+**Q20. What happens if a Security Group allows HTTP but NACL denies HTTP?**
+
+Answer:
+Traffic is blocked because both Security Group and NACL must permit it.
+
+**Q21. Can Security Groups reference another Security Group?**
+
+Answer:
+Yes. A Security Group rule can reference another Security Group, allowing traffic from resources associated with that group.
+
+Common use:
+Private database SG allows MySQL TCP 3306 from Application Server SG.
+
+**Q22. What is a Bastion Host?**
+
+Answer:
+A Bastion Host is a specially configured public EC2 instance used as a controlled entry point to access private instances.
+
+**Q23. What is an Elastic IP?**
+
+Answer:
+An Elastic IP is a static public IPv4 address allocated to an AWS account that can be associated with supported resources.
+
+**Q24. What is the purpose of a route table's local route?**
+
+Answer:
+It enables communication between resources within the VPC CIDR, including resources in different subnets.
+
+**Q25. What is an ephemeral port?**
+
+Answer:
+A temporary port used by a client or operating system for network communication.
+
+It is important when configuring stateless NACL rules for return traffic.
+
+---
+
+### PART 3 — SCENARIO-BASED INTERVIEW QUESTIONS
+
+**Q26. EC2 is running, has a public IP, but SSH connection times out. What do you check?**
+
+Answer:
+1. Security Group allows TCP 22 from administrator IP.
+2. NACL inbound and outbound rules.
+3. Route table has IGW route.
+4. IGW is attached to correct VPC.
+5. EC2 status checks.
+6. SSH service and operating system firewall.
+
+**Q27. Website works from one network but not another. What could be the reason?**
+
+Answer:
+- Security Group source IP restriction.
+- Different public IP on another network.
+- Network firewall or ISP restrictions.
+
+**Q28. Private EC2 cannot download software updates. What do you check?**
+
+Answer:
+1. NAT Gateway exists and is available.
+2. NAT Gateway is in a public subnet.
+3. Public subnet route table has IGW route.
+4. Private route table has `0.0.0.0/0 -> NAT Gateway`.
+5. Security Group and NACL permit required traffic.
+
+**Q29. Website becomes unreachable after deleting the default route. Why?**
+
+Answer:
+The subnet loses its route to the Internet Gateway.
+
+Restore:
+`0.0.0.0/0 -> IGW`
+
+**Q30. Website is unreachable even though SG, NACL and route table are correct. What next?**
+
+Answer:
+Check:
+- Nginx or application service.
+- Whether the application listens on the expected port.
+- OS firewall.
+- EC2 system logs and application logs.
+
+**Q31. Database is in a public subnet. Is this good architecture?**
+
+Answer:
+Generally, no. Databases should normally be placed in private subnets and accessed through application servers or other controlled private connections.
+
+**Q32. Can a private EC2 access the internet without a NAT Gateway?**
+
+Answer:
+Yes, depending on the architecture:
+- VPC endpoints can provide private access to supported AWS services.
+- A proxy or another controlled network path may be used.
+- A NAT Gateway is a common option for general outbound IPv4 internet access.
+
+---
+
+### PART 4 — IMPORTANT PORTS
+
+| Service | Port    |
+| SSH     | TCP 22 |
+| HTTP    | TCP 80 |
+| HTTPS   | TCP 443 |
+| MySQL   | TCP 3306 |
+| PostgreSQL | TCP 5432 |
+| DNS     | TCP/UDP 53 |
+| RDP     | TCP 3389 |
+
+---
+
+### PART 5 — TROUBLESHOOTING CHECKLIST
+
+When an EC2 website is unreachable:
+
+1. Check EC2 instance state.
+2. Check public IPv4.
+3. Check Security Group inbound rules.
+4. Check NACL inbound and outbound rules.
+5. Check subnet route table.
+6. Verify `0.0.0.0/0 -> IGW`.
+7. Verify IGW attachment.
+8. Check Nginx/application status.
+9. Check operating system firewall.
+10. Inspect logs.
+
+---
+
+### ⭐ FINAL MEMORY BOX ⭐
+
+VPC = Isolated network
+Subnet = Network division
+IGW = Internet connectivity
+Route Table = Traffic direction
+NACL = Subnet firewall (Stateless)
+SG = Instance firewall (Stateful)
+NAT = Private subnet outbound internet
+Bastion = Secure administrative entry point
+Elastic IP = Static public IPv4
+
+INCOMING:
+Internet -> IGW -> NACL -> SG -> EC2
+
+OUTGOING:
+EC2 -> SG -> NACL -> Route Table -> IGW -> Internet
+
+SG = STATEFUL
+NACL = STATELESS
+
+DAY 80 MOCK TEST RESULT:
+10/10 — 100% ACCURACY
+
+MODULE 4D:
+VPC, SUBNETS & NETWORKING — COMPLETED
