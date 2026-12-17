@@ -1,0 +1,101 @@
+# DAY 81 — HIGH AVAILABILITY #
+
+1. HIGH AVAILABILITY (HA)
+High Availability means designing systems to remain accessible with minimal downtime.
+
+Goal:
+- Reduce application downtime.
+- Avoid a single point of failure.
+- Maintain service during infrastructure failures.
+
+2. AVAILABILITY ZONES (AZ)
+- An AZ is an isolated location within an AWS Region.
+- A Region contains multiple AZs.
+- AZs have independent infrastructure.
+- Deploying resources across multiple AZs improves availability.
+
+3. MULTI-AZ ARCHITECTURE
+Example:
+
+                 INTERNET
+                    |
+                   ALB
+                 /     \
+              AZ-A     AZ-B
+               |         |
+             EC2-A     EC2-B
+               |         |
+             Nginx     Nginx
+
+If AZ-A fails, traffic can continue through AZ-B,
+provided the load balancer and remaining resources are healthy.
+
+4. APPLICATION LOAD BALANCER (ALB)
+- Distributes incoming HTTP/HTTPS traffic across targets.
+- Uses listeners and listener rules.
+- Forwards requests to target groups.
+- Uses health checks to identify unhealthy targets.
+- Can operate across multiple AZs.
+
+5. HEALTH CHECKS
+Health checks monitor whether registered targets are healthy.
+
+Example:
+- ALB sends periodic requests to EC2.
+- EC2 returns a successful response.
+- Target is considered healthy.
+- If checks fail repeatedly, ALB stops routing new requests to it.
+
+6. FAULT TOLERANCE
+Fault tolerance means a system can continue operating even when
+one or more components fail.
+
+High Availability focuses on minimizing downtime.
+Fault Tolerance aims to maintain operation despite failures.
+
+7. SINGLE POINT OF FAILURE (SPOF)
+A component whose failure can cause the entire service to fail.
+
+Examples:
+- Only one EC2 instance.
+- Only one Availability Zone.
+- One critical database without suitable redundancy.
+
+8. IMPORTANT DIFFERENCES
+
+High Availability:
+- Minimizes downtime.
+- Uses redundancy and failover.
+
+Fault Tolerance:
+- Continues operation despite failures.
+- May require more extensive redundancy.
+
+9. INTERVIEW QUESTIONS
+
+Q1. Why deploy EC2 instances across multiple AZs?
+Answer: To maintain availability if one AZ experiences failure.
+
+Q2. What is a health check?
+Answer: A mechanism that monitors whether a target is responding correctly.
+
+Q3. What happens when an ALB target becomes unhealthy?
+Answer: ALB stops sending new requests to that unhealthy target.
+
+Q4. What is a Single Point of Failure?
+Answer: A component whose failure can disrupt the entire service.
+
+Q5. What is Multi-AZ deployment?
+Answer: Deploying resources across multiple Availability Zones.
+
+Q6. Does an ALB automatically create EC2 instances?
+Answer: No. It distributes traffic; Auto Scaling can manage instance capacity.
+
+10. MEMORY BOX
+
+HA = Minimize downtime.
+Multi-AZ = Redundancy across AZs.
+ALB = Distributes application traffic.
+Health Check = Detects unhealthy targets.
+Fault Tolerance = Continues operating during failures.
+SPOF = Single Point of Failure.

@@ -1,0 +1,29 @@
+# DAY 81 — PRACTICE #
+
+1. Draw a Multi-AZ architecture containing:
+   - Internet
+   - Application Load Balancer
+   - AZ-A and AZ-B
+   - One EC2 instance in each AZ
+   - Nginx on both instances
+
+2. Explain what happens if AZ-A becomes unavailable.
+
+3. Explain how ALB health checks work.
+
+4. Identify three possible Single Points of Failure.
+
+5. Explain the difference between High Availability
+   and Fault Tolerance.
+
+6. JOB SCENARIO
+
+A company hosts a website on one EC2 instance.
+When the instance fails, the website becomes unavailable.
+
+Propose an architecture using:
+- Application Load Balancer
+- Multiple Availability Zones
+- Multiple EC2 instances
+- Health Checks
+
