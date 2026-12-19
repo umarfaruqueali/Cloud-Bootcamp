@@ -1,1 +1,134 @@
-#Application Load Balancer
+
+# DAY 82 - APPLICATION LOAD BALANCER (ALB)
+
+## 1. What is a Load Balancer?
+A Load Balancer distributes incoming application traffic across multiple targets such as EC2 instances.
+
+Benefits:
+- Distributes incoming requests.
+- Improves availability.
+- Prevents one server from handling all traffic.
+- Routes requests away from unhealthy targets.
+
+## 2. Application Load Balancer (ALB)
+ALB operates at Layer 7 (Application Layer) of the OSI model.
+
+Supports HTTP and HTTPS traffic.
+
+ALB can route requests using:
+- Hostname
+- URL path
+- HTTP headers
+- Query strings
+
+## 3. ALB Components
+
+1. Load Balancer:
+   Entry point for incoming traffic.
+
+2. Listener:
+   Checks incoming connections on a configured protocol and port.
+   Example: HTTP port 80 or HTTPS port 443.
+
+3. Listener Rules:
+   Decide where traffic should be forwarded.
+
+4. Target Group:
+   Collection of registered targets such as EC2 instances.
+
+5. Health Checks:
+   Monitor whether registered targets are healthy.
+
+## 4. Architecture
+
+Internet / Users
+       |
+       v
+Internet-facing ALB
+       |
+       v
+Listener (HTTP:80)
+       |
+       v
+Target Group
+       |
+       +------ EC2-1 (AZ-A)
+       |
+       +------ EC2-2 (AZ-B)
+
+ALB distributes requests to healthy registered targets.
+
+## 5. Multi-AZ Deployment
+
+- ALB is associated with subnets in multiple AZs.
+- Internet-facing ALB uses public subnets.
+- Application EC2 instances can run in private subnets.
+- Multiple AZs improve availability.
+- At least two Availability Zones are recommended for production.
+
+## 6. Security Groups
+
+ALB Security Group:
+- Inbound: HTTP 80 from 0.0.0.0/0 for this HTTP lab.
+- Outbound: Allow traffic to registered targets.
+
+EC2 Security Group (production approach):
+- Allow application traffic only from ALB Security Group.
+- Do not expose application instances directly to the internet unnecessarily.
+
+## 7. Health Checks
+
+ALB periodically checks registered targets.
+
+If a target becomes unhealthy:
+- ALB marks it unhealthy.
+- ALB stops sending new requests to it.
+- Healthy targets continue receiving traffic.
+
+ALB does not repair or restart failed EC2 instances.
+Auto Scaling can replace unhealthy instances when configured.
+
+## 8. Important Differences
+
+Listener:
+Receives incoming connections.
+
+Target Group:
+Contains registered backend targets.
+
+Health Check:
+Checks target availability.
+
+ALB:
+Distributes incoming application traffic.
+
+## 9. Day 82 Practical Lab
+
+Resources created:
+- VPC: cloud-bootcamp-vpc
+- Public subnet 1: 10.0.1.0/24
+- Public subnet 2: 10.0.3.0/24
+- ALB: Day82-Web-ALB
+- ALB Security Group: Day82-ALB-SG
+- Target Group: Day82-Web-TG
+- Listener: HTTP:80
+- Registered target: Day75-Public-EC2
+
+Results:
+- ALB became Active.
+- Target health became Healthy.
+- Website opened successfully through ALB DNS.
+- Original EC2 website was served through the load balancer.
+
+## 10. Memory Box
+
+ALB = Layer 7 load balancer.
+Listener = Entry point (port/protocol).
+Rules = Traffic-routing decisions.
+Target Group = Backend targets.
+Health Check = Target health monitoring.
+Multi-AZ = Improved availability.
+
+Remember:
+ALB distributes traffic; it does not create or repair EC2 instances.
+

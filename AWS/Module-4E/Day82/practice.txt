@@ -1,1 +1,51 @@
-#Application Load Balancer practice
+
+# DAY 82 - PRACTICE
+
+## Practical Tasks Completed
+
+[✓] Created public-subnet-2 in ap-south-2b.
+[✓] Assigned CIDR 10.0.3.0/24.
+[✓] Associated public-subnet-2 with public route table.
+[✓] Verified both public subnets have IGW routes.
+[✓] Created Day82-ALB-SG.
+[✓] Configured inbound HTTP port 80.
+[✓] Created Day82-Web-ALB.
+[✓] Selected two Availability Zones.
+[✓] Selected both public subnets.
+[✓] Configured HTTP:80 listener.
+[✓] Forwarded listener traffic to Day82-Web-TG.
+[✓] Registered Day75-Public-EC2.
+[✓] Verified target status: Healthy.
+[✓] Opened website using ALB DNS name.
+[✓] Confirmed website content loaded successfully.
+
+## Cleanup Completed
+
+[✓] Deleted Day82-Web-ALB.
+[✓] Deleted Day82-Web-TG.
+[✓] Deleted Day82-ALB-SG.
+[✓] Stopped Day75-Public-EC2.
+
+## Practical Understanding
+
+1. Why does an ALB need subnets in multiple AZs?
+   To improve availability and distribute traffic across zones.
+
+2. What does a listener do?
+   It accepts connections using a configured protocol and port.
+
+3. What is a target group?
+   It contains registered backend resources receiving traffic.
+
+4. What happens when a target becomes unhealthy?
+   ALB stops sending new requests to that target.
+
+5. Does ALB repair failed EC2 instances?
+   No. Auto Scaling can replace instances when configured.
+
+6. Why access the website through ALB DNS?
+   To use the load balancer as the application's entry point.
+
+## Completion
+Day 82 - Application Load Balancer: COMPLETED.
+
