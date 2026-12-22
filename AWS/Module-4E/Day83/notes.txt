@@ -1,1 +1,130 @@
-#Target Groups & Health Checks
+
+DAY 83 - TARGET GROUPS & HEALTH CHECKS
+
+1. TARGET GROUP
+A target group is a collection of registered targets that receive traffic from a Load Balancer.
+
+Targets can include:
+- EC2 instances
+- IP addresses
+- Lambda functions
+
+Our Lab:
+Target Group: Day83-Web-TG
+Target Type: Instance
+Protocol: HTTP
+Port: 80
+Target: Day75-Public-EC2
+
+2. REGISTERED TARGET
+A registered target is a resource added to a target group.
+
+Registration does not guarantee that the target is healthy.
+
+3. HEALTH CHECKS
+Health checks monitor whether registered targets can respond correctly.
+
+Our configuration:
+Protocol: HTTP
+Port: Traffic port (80)
+Path: /
+Interval: 30 seconds
+Timeout: 5 seconds
+Healthy threshold: 5
+Unhealthy threshold: 2
+Success code: 200
+
+4. TARGET HEALTH STATES
+
+Healthy:
+Target passes health checks and can receive traffic.
+
+Unhealthy:
+Target fails the configured health checks.
+ALB stops routing new requests to that target.
+
+Initial:
+Target is undergoing initial health checks.
+
+Unused:
+Target is not currently being used by the load balancer, or the required conditions for using it are not met.
+
+Draining:
+Target is being deregistered and existing connections are allowed to complete.
+
+5. HOW HEALTH CHECKS WORK
+
+1. ALB sends an HTTP request to the target.
+2. EC2 web server responds.
+3. ALB checks the response.
+4. Successful responses make the target healthy.
+5. Repeated failures make the target unhealthy.
+
+Healthy threshold = consecutive successful checks required.
+Unhealthy threshold = consecutive failed checks required.
+
+6. SECURITY GROUP ARCHITECTURE
+
+ALB Security Group:
+Inbound HTTP 80 from the internet.
+Outbound traffic to targets.
+
+EC2 Security Group:
+Inbound HTTP 80 from ALB Security Group only.
+SSH 22 from trusted administrator IP.
+
+This prevents direct public HTTP access to the EC2 instance.
+
+7. OUR HANDS-ON LAB
+
+ALB: Day83-ALB
+Target Group: Day83-Web-TG
+EC2: Day75-Public-EC2
+Listener: HTTP 80
+Target health: Healthy
+Availability Zones: ap-south-2a and ap-south-2b
+
+Observed:
+- Target initially showed Unused before ALB association.
+- After ALB creation and configuration, target became Healthy.
+- Understood how failed health checks result in an Unhealthy target.
+
+8. IMPORTANT INTERVIEW QUESTIONS
+
+Q1. What is a target group?
+A collection of registered targets receiving traffic from a load balancer.
+
+Q2. What is a health check?
+A mechanism used by the load balancer to monitor target availability.
+
+Q3. Does registered mean healthy?
+No. A registered target must pass health checks to become healthy.
+
+Q4. What happens when a target becomes unhealthy?
+ALB stops routing new requests to that target.
+
+Q5. Does ALB repair an unhealthy EC2 instance?
+No. ALB detects health status and changes routing. Auto Scaling can replace unhealthy instances when configured.
+
+Q6. What is a health check path?
+The application endpoint that the load balancer requests to verify target health.
+
+Q7. What is the difference between healthy and unhealthy thresholds?
+Healthy threshold counts consecutive successful checks.
+Unhealthy threshold counts consecutive failed checks.
+
+Q8. Why allow HTTP from ALB Security Group instead of 0.0.0.0/0?
+It restricts application traffic to the load balancer.
+
+MEMORY BOX
+
+Registered ≠ Healthy
+
+Health Check = Protocol + Port + Path
+
+Healthy → Can receive traffic
+Unhealthy → New traffic stopped
+
+ALB detects failures.
+Auto Scaling can replace failed instances.
+

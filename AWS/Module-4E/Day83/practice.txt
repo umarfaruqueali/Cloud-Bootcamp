@@ -1,1 +1,43 @@
-#Pracrice Target Groups & Health Checks
+
+DAY 83 - PRACTICE
+
+COMPLETED LAB
+
+[✓] Created target group Day83-Web-TG.
+[✓] Selected EC2 instance as target type.
+[✓] Registered Day75-Public-EC2.
+[✓] Configured HTTP health checks.
+[✓] Created Day83-ALB.
+[✓] Configured HTTP listener on port 80.
+[✓] Forwarded listener traffic to Day83-Web-TG.
+[✓] Configured ALB security group.
+[✓] Updated EC2 security group to allow HTTP from ALB SG.
+[✓] Observed target status as Unused before ALB association.
+[✓] Observed target status as Healthy after ALB association.
+[✓] Understood unhealthy-target behaviour.
+
+ARCHITECTURE
+
+Internet
+   |
+   v
+Application Load Balancer
+   |
+   v
+Target Group
+   |
+   v
+Day75-Public-EC2
+   |
+   v
+Nginx (HTTP 80)
+
+KEY LEARNINGS
+
+1. Target groups connect load balancers to targets.
+2. Health checks monitor target availability.
+3. Registered targets are not automatically healthy.
+4. ALB stops sending new traffic to unhealthy targets.
+5. Security groups can restrict application access to ALB only.
+
+
