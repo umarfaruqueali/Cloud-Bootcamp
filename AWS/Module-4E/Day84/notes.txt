@@ -1,0 +1,77 @@
+# DAY 84 - LAUNCH TEMPLATES & AUTO SCALING GROUPS #
+
+1. LAUNCH TEMPLATE
+A Launch Template defines the configuration used to launch EC2 instances.
+
+It contains:
+- AMI (Operating System)
+- Instance Type
+- Key Pair
+- Security Groups
+- Storage Configuration
+- Network Settings (optional)
+- User Data (optional)
+
+Purpose:
+Provides a reusable and consistent EC2 configuration.
+
+2. AUTO SCALING GROUP (ASG)
+An Auto Scaling Group manages a collection of EC2 instances.
+
+Main responsibilities:
+- Maintain desired number of instances.
+- Launch instances when capacity is needed.
+- Terminate instances when capacity is reduced.
+- Replace unhealthy instances when health checks detect failure.
+
+3. CAPACITY SETTINGS
+
+Minimum Capacity:
+Lowest number of instances ASG should maintain.
+
+Desired Capacity:
+Number of instances ASG tries to maintain.
+
+Maximum Capacity:
+Highest number of instances ASG can launch.
+
+Example:
+Minimum = 1
+Desired = 2
+Maximum = 4
+
+ASG attempts to maintain 2 instances and can scale between 1 and 4.
+
+4. HOW ASG WORKS
+
+1. ASG uses a Launch Template.
+2. Launch Template provides EC2 configuration.
+3. ASG launches EC2 instances.
+4. ASG monitors instance health.
+5. If an instance becomes unhealthy, ASG can replace it.
+6. Scaling policies can adjust instance capacity.
+
+5. IMPORTANT DISTINCTION
+
+Launch Template = Defines HOW an EC2 instance is launched.
+
+Auto Scaling Group = Manages HOW MANY EC2 instances should run.
+
+ASG does not automatically install an application unless the
+Launch Template includes suitable User Data or another deployment method.
+
+6. LOAD BALANCER INTEGRATION
+
+When an ASG is associated with a Target Group:
+- Newly launched instances can be registered automatically.
+- Terminated instances are deregistered.
+- The Load Balancer distributes traffic among healthy targets.
+
+# MEMORY BOX #
+Launch Template -> EC2 configuration
+ASG -> EC2 capacity management
+Minimum -> Lowest capacity
+Desired -> Target capacity
+Maximum -> Highest capacity
+Scaling Policy -> Controls scaling behaviour
+Target Group -> Tracks registered targets

@@ -1,0 +1,53 @@
+# DAY 84 - HANDS-ON PRACTICE #
+
+OBJECTIVE:
+Create a Launch Template and use it to launch EC2 instances
+through an Auto Scaling Group.
+
+1. LAUNCH TEMPLATE CREATED
+
+Name: Day84-Web-Launch-Template
+ID: lt-03094fc893f254f87
+Version: 1
+
+Configuration:
+- AMI: Ubuntu Server 26.04 LTS
+- Instance Type: t3.micro
+- Key Pair: Day75-EC2-Key
+- Security Group: Day75-Public-SG
+- Storage: Default 8 GiB
+
+2. AUTO SCALING GROUP CREATED
+
+Name: Day84-Web-ASG
+
+Configuration:
+- Launch Template: Day84-Web-Launch-Template
+- VPC: cloud-bootcamp-vpc
+- Subnet: private-subnet-1
+- Desired Capacity: 1
+- Minimum Capacity: 1
+- Maximum Capacity: 1
+- Load Balancer: Not integrated
+
+3. VERIFICATION
+
+- ASG created successfully.
+- One EC2 instance launched.
+- Instance reached InService state.
+- Instance health reported Healthy.
+
+4. LEARNINGS
+
+- ASG launches EC2 instances using a Launch Template.
+- Desired capacity determines the target instance count.
+- ASG can replace unhealthy instances.
+- Scaling policies control automatic capacity changes.
+- Application deployment is not automatic unless configured separately.
+
+5. CLEANUP
+
+Delete the Auto Scaling Group after completing the lab
+to avoid unnecessary EC2 running costs.
+
+Retain the Launch Template for future lessons.
