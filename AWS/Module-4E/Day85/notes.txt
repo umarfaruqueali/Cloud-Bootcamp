@@ -1,0 +1,84 @@
+# DAY 85 - SCALING POLICIES #
+
+1. WHAT IS A SCALING POLICY?
+
+A Scaling Policy defines when and how an Auto Scaling Group
+should increase or decrease EC2 instance capacity.
+
+2. TYPES OF SCALING POLICIES
+
+A. Target Tracking Scaling
+- Maintains a target value for a metric.
+- Example: Average CPU utilization = 50%.
+- Automatically adjusts capacity to maintain the target.
+
+B. Step Scaling
+- Performs different scaling actions based on metric thresholds.
+- Example:
+  CPU 60-70% -> Add 1 instance
+  CPU 70-85% -> Add 2 instances
+
+C. Simple Scaling
+- Performs a scaling adjustment when a CloudWatch alarm
+  is triggered.
+- Uses a cooldown period between scaling activities.
+
+3. SCALE OUT AND SCALE IN
+
+Scale Out:
+Increases the number of EC2 instances when demand increases.
+
+Scale In:
+Decreases the number of EC2 instances when demand decreases.
+
+4. AMAZON CLOUDWATCH
+
+CloudWatch monitors AWS resources and collects metrics.
+
+Important EC2 metrics:
+- CPU Utilization
+- Network In
+- Network Out
+- Disk activity (with supported monitoring)
+
+5. CLOUDWATCH ALARM
+
+An alarm monitors a metric against a configured condition.
+
+Example:
+Metric: CPU Utilization
+Condition: Above 70%
+Evaluation period: Configured time interval
+
+When the condition is met, the alarm enters ALARM state.
+
+6. CPU-BASED SCALING
+
+Example configuration:
+- Scaling Type: Target Tracking
+- Metric: Average CPU Utilization
+- Target Value: 50%
+- Minimum Capacity: 1
+- Desired Capacity: 2
+- Maximum Capacity: 5
+
+High demand -> Scale Out
+Low demand -> Scale In (subject to capacity limits)
+
+7. COMPLETE WORKFLOW
+
+EC2 -> CloudWatch -> Scaling Policy -> ASG -> EC2 capacity changes
+
+NOTE:
+CloudWatch monitors metrics.
+Scaling Policy defines scaling behaviour.
+ASG manages EC2 instance capacity.
+
+# MEMORY BOX #
+Scale Out = Add instances
+Scale In = Remove instances
+Target Tracking = Maintain target metric
+Step Scaling = Different actions at different thresholds
+Simple Scaling = Alarm-based adjustment
+CloudWatch = Monitoring service
+ASG = Capacity manager

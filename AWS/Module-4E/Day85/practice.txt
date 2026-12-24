@@ -1,0 +1,50 @@
+# DAY 85 - HANDS-ON PRACTICE #
+
+OBJECTIVE:
+Understand and configure CPU-based Auto Scaling.
+
+1. SCALING POLICY TYPES STUDIED
+
+- Target Tracking Scaling
+- Step Scaling
+- Simple Scaling
+
+2. CPU-BASED SCALING CONFIGURATION
+
+Example Auto Scaling Group: Web-ASG
+
+Minimum Capacity: 1
+Desired Capacity: 2
+Maximum Capacity: 5
+
+Scaling Policy: Target Tracking
+Metric: Average CPU Utilization
+Target Value: 50%
+
+3. EXPECTED BEHAVIOUR
+
+High CPU utilization:
+ASG increases EC2 capacity when required.
+
+Low CPU utilization:
+ASG decreases EC2 capacity when possible.
+
+4. CLOUDWATCH
+
+- Monitors EC2 metrics.
+- Evaluates configured alarm conditions.
+- Can trigger scaling actions.
+- Target Tracking creates and manages its associated alarms.
+
+5. LAB RESULT
+
+- Understood CPU-based scaling workflow.
+- Studied scaling policy configuration.
+- Completed theory-based configuration exercise.
+- No additional AWS resources created.
+
+6. LEARNINGS
+
+CloudWatch monitors.
+Scaling Policy decides.
+ASG manages EC2 capacity.
