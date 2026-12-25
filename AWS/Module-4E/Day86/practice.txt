@@ -1,0 +1,48 @@
+# DAY 86 - HANDS-ON PRACTICE #
+
+OBJECTIVE:
+Understand Amazon Route 53 and DNS hosted zones.
+
+1. CONCEPTS STUDIED
+
+- DNS and domain name resolution
+- Domain name vs Hosted Zone
+- Public Hosted Zone
+- Private Hosted Zone
+- DNS Record Types
+- Route 53 Alias Records
+- NS and SOA Records
+
+2. DNS RECORDS PRACTICED
+
+A     -> IPv4 address
+AAAA  -> IPv6 address
+CNAME -> Another domain name
+MX    -> Mail server
+NS    -> Name servers
+TXT   -> Text information
+SOA   -> Zone administration
+
+3. ARCHITECTURE UNDERSTANDING
+
+User Browser
+    |
+Route 53
+    |
+Application Load Balancer
+    |
+EC2 Instances
+
+4. LAB RESULT
+
+- Completed theoretical hosted zone study.
+- Understood public and private hosted zones.
+- Studied DNS record types.
+- Understood Route 53 and ALB integration.
+- No hosted zone created.
+- No additional AWS resources created.
+
+5. COST AWARENESS
+
+A Route 53 hosted zone has a recurring charge.
+Avoid creating unused hosted zones.

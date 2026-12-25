@@ -1,0 +1,113 @@
+# DAY 86 - AMAZON ROUTE 53 BASICS #
+
+1. WHAT IS AMAZON ROUTE 53?
+
+Amazon Route 53 is AWS's highly available and scalable DNS service.
+
+DNS (Domain Name System) translates human-readable domain
+names into IP addresses.
+
+Example:
+www.example.com -> IP address
+
+2. HOSTED ZONE
+
+A Hosted Zone is a container that stores DNS records for a domain.
+
+Example:
+Domain: example.com
+
+Records can include:
+- example.com
+- www.example.com
+- mail.example.com
+- blog.example.com
+
+3. TYPES OF HOSTED ZONES
+
+A. Public Hosted Zone
+- Used for public DNS.
+- Accessible through the internet.
+- Example: Public website domain.
+
+B. Private Hosted Zone
+- Used for internal DNS.
+- Associated with one or more VPCs.
+- Example: Internal database service.
+
+4. DNS RECORD TYPES
+
+A Record:
+Maps domain name to IPv4 address.
+
+AAAA Record:
+Maps domain name to IPv6 address.
+
+CNAME Record:
+Maps one domain name to another domain name.
+
+MX Record:
+Specifies mail servers.
+
+NS Record:
+Identifies authoritative name servers.
+
+TXT Record:
+Stores text information, often used for verification.
+
+SOA Record:
+Contains administrative information about the DNS zone.
+
+5. ALIAS RECORD
+
+Route 53 Alias is a special DNS feature.
+
+It can point a domain to supported AWS resources:
+- Application Load Balancer
+- CloudFront
+- S3 website endpoint
+
+Important:
+CNAME cannot be created at the zone apex.
+Route 53 Alias can be used at the zone apex.
+
+6. NS AND SOA RECORDS
+
+A new Route 53 hosted zone automatically contains:
+- NS Record
+- SOA Record
+
+Route 53 assigns four name servers to a new hosted zone.
+
+To make Route 53 authoritative for a registered domain,
+update the registrar's name server settings.
+
+7. ROUTE 53 ARCHITECTURE
+
+User Browser
+     |
+     v
+Route 53 (DNS Resolution)
+     |
+     v
+Application Load Balancer
+     |
+     v
+EC2 Instances
+
+Route 53 resolves the domain.
+ALB distributes application traffic.
+
+# MEMORY BOX #
+Route 53 = DNS service
+Hosted Zone = Container for DNS records
+Public = Internet DNS
+Private = Internal VPC DNS
+A = IPv4
+AAAA = IPv6
+CNAME = Domain to domain
+MX = Mail server
+NS = Name servers
+TXT = Text information
+SOA = Zone administration
+Alias = Points to supported AWS resources

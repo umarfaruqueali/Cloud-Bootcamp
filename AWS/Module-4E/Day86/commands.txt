@@ -1,0 +1,26 @@
+# DAY 86 - AWS CLI COMMANDS #
+
+1. List hosted zones:
+
+aws route53 list-hosted-zones
+
+2. Get hosted zone details:
+
+aws route53 get-hosted-zone \
+  --id ZONE_ID
+
+3. List DNS records:
+
+aws route53 list-resource-record-sets \
+  --hosted-zone-id ZONE_ID
+
+4. List health checks:
+
+aws route53 list-health-checks
+
+NOTE:
+Replace ZONE_ID with the actual hosted zone ID.
+
+These are reference commands.
+No Route 53 resources were created or modified during this
+theory-based lab.
