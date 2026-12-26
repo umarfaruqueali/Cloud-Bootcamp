@@ -1,0 +1,22 @@
+# DAY 87 — DNS ROUTING POLICIES
+# Theory-based learning; no AWS resources created.
+
+# AWS CLI — List hosted zones
+aws route53 list-hosted-zones
+
+# AWS CLI — List DNS records in a hosted zone
+aws route53 list-resource-record-sets \
+  --hosted-zone-id HOSTED_ZONE_ID
+
+# AWS CLI — List Route 53 health checks
+aws route53 list-health-checks
+
+# AWS CLI — Describe a health check
+aws route53 get-health-check \
+  --health-check-id HEALTH_CHECK_ID
+
+# LINUX — DNS lookup examples
+nslookup example.com
+dig example.com
+dig A example.com
+dig AAAA example.com

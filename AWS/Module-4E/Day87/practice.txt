@@ -1,0 +1,40 @@
+DAY 87 — PRACTICE & REVISION
+
+Objective:
+Understand Route 53 DNS routing policies and health checks.
+
+CONCEPTUAL PRACTICE
+
+1. Simple Routing
+- Understand basic DNS resolution.
+- Identify when simple routing is suitable.
+
+2. Weighted Routing
+- Consider two application versions.
+- Assign weights of 70 and 30.
+- Understand gradual traffic introduction.
+- Remember: DNS response percentages do not guarantee
+  exact HTTP request percentages.
+
+3. Failover Routing
+- Identify Primary and Secondary endpoints.
+- Understand how health checks trigger DNS failover.
+- Consider the effect of DNS caching.
+
+4. Route 53 + ALB Architecture
+Browser
+   |
+Route 53
+   |
+Application Load Balancer
+   |
+EC2 Instances
+
+5. Health Check Comparison
+- Route 53 health check:
+  DNS-level routing decision.
+
+- ALB target group health check:
+  Determines which registered targets receive new requests.
+
+

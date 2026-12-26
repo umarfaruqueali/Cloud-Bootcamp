@@ -1,0 +1,40 @@
+DAY 87 — DNS ROUTING POLICIES
+
+1. SIMPLE ROUTING
+- Basic DNS routing.
+- Route 53 responds with the configured resource destination.
+- Can return multiple values in a single record.
+- Does not provide weighted distribution or primary-secondary failover.
+
+2. WEIGHTED ROUTING
+- Distributes DNS responses according to assigned weights.
+- Example: Server A = 70, Server B = 30.
+- Useful for gradual rollout, testing, and traffic distribution.
+- DNS caching means actual user traffic may not follow exact percentages.
+
+3. FAILOVER ROUTING
+- Uses Primary and Secondary records.
+- Route 53 checks primary endpoint health.
+- If primary becomes unhealthy, Route 53 returns the secondary destination.
+- DNS caching and TTL can delay the switch for some clients.
+
+4. ROUTE 53 VS ALB
+- Route 53 works at the DNS layer.
+- It resolves a domain name to a destination.
+- ALB works at the application layer (Layer 7).
+- ALB distributes HTTP/HTTPS requests among registered targets.
+- Route 53 can direct users to different ALBs.
+- Each ALB can distribute requests among its EC2 instances.
+
+5. HEALTH CHECKS
+Route 53 Health Check:
+- Monitors endpoint health for DNS routing decisions.
+- Helps decide whether primary or secondary DNS destination should be returned.
+
+ALB Target Group Health Check:
+- Checks registered targets such as EC2 instances.
+- ALB sends new requests only to healthy targets.
+
+IMPORTANT:
+Route 53 health checks control DNS-level failover.
+ALB target group health checks control application-level traffic distribution.
